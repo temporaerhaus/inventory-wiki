@@ -1,6 +1,6 @@
 <template>
-  <blockquote v-if="error">{{ error }}</blockquote>
   <div class="invwiki-tags-bulk-edit" v-if="loaded">
+  <blockquote v-if="error">{{ error }}</blockquote>
     <button
       type="button"
       class="invwiki-tags-bulk-button"
