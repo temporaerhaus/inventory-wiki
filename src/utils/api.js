@@ -941,3 +941,7 @@ export async function trashItem(path) {
     await release(token);
   }
 }
+
+export function generateNonceStr() {
+  return Math.floor(Math.random() * 10000).toString();
+}

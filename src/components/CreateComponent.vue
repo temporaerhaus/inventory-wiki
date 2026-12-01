@@ -294,7 +294,7 @@ import categories from '@/utils/categories.js';
 import { buildIndex, suggest } from '@/utils/suggest.js';
 import { itemText, loadEnrichment } from '@/utils/enrichment.js';
 
-import { SEP, PREFIX, TRASH, nextNumber, takenSuffixes, writeItem, trashItem, fetchInventory, fetchItemContent, queryItems } from '@/utils/api.js';
+import { SEP, PREFIX, TRASH, nextNumber, takenSuffixes, writeItem, trashItem, fetchInventory, fetchItemContent, queryItems, generateNonceStr } from '@/utils/api.js';
 
 const ID_REGEX = new RegExp(`^([SVL])-([A-Z]{2})([0-9]{6})-?([A-Z])?$`);
 // names of power supplies, which get the suffix N, all other accessories get Z
@@ -368,7 +368,7 @@ export default {
     // This nonce is appended to every id-attribute of input elements in this component, because id-attributes of
     // input elements need to be unique, for screen readers and for label elements associated via a for-attribute.
     // Since it is not known how many instances of this component will be created, the nonce is generated randomly.
-    nonce: Math.floor(Math.random()*10000).toString(),
+    nonce: generateNonceStr(),
   }),
 
   watch: {

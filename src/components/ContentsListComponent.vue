@@ -61,7 +61,7 @@ import { markRaw } from 'vue';
 import pdfMake from '@/utils/pdf.js';
 import { contentsDocument } from '@/utils/contents.js';
 import { markdownContent } from '@/utils/markdown.js';
-import { PREFIX, MAX_CONTENTS_LEVELS, fetchInventoryItem, fetchItemContent, remotePrintContents, remotePrintSign, searchItems } from '@/utils/api.js';
+import { PREFIX, MAX_CONTENTS_LEVELS, fetchInventoryItem, fetchItemContent, remotePrintContents, remotePrintSign, searchItems, generateNonceStr } from '@/utils/api.js';
 import { labelDescription } from '@/utils/label.js';
 import { signDocument } from '@/utils/sign.js';
 
@@ -77,7 +77,7 @@ export default {
   },
 
   data: () => ({
-    uid: `invwiki-contents-${Math.round(Math.random() * 10000)}`,
+    uid: `invwiki-contents-${generateNonceStr()}`,
     maxDepth: MAX_DEPTH,
     // list: the contained items; sign: large labels of the container itself
     kind: 'list',

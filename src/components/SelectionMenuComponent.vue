@@ -81,7 +81,7 @@
 import LocationComponent from '@/components/LocationComponent.vue';
 import BulkEditComponent from '@/components/BulkEditComponent.vue';
 import ChecklistComponent from '@/components/ChecklistComponent.vue';
-import { MAX_CONTENTS_LEVELS, containersAmong, remotePrintContentsLists, remotePrintSigns } from '@/utils/api.js';
+import { MAX_CONTENTS_LEVELS, containersAmong, generateNonceStr, remotePrintContentsLists, remotePrintSigns } from '@/utils/api.js';
 
 // The actions for the selected items, behind one button
 export default {
@@ -102,7 +102,7 @@ export default {
   data: () => ({
     open: false,
     MAX_CONTENTS_LEVELS,
-    uid: `invwiki-selection-${Math.round(Math.random() * 10000)}`,
+    uid: `invwiki-selection-${generateNonceStr()}`,
     // while the containers are looked up, or their lists queued
     busy: false,
     // the inventory numbers of the selected containers, null until known

@@ -61,7 +61,7 @@
 </template>
 
 <script>
-import { LOCATION_RESET, fetchLocationTree, locationLoop, progressText, setLocation, settleWithProgress, writeItem } from '@/utils/api.js';
+import { LOCATION_RESET, fetchLocationTree, generateNonceStr, locationLoop, progressText, setLocation, settleWithProgress, writeItem } from '@/utils/api.js';
 import SearchAutocomplete from '@/components/SearchAutocomplete.vue';
 import ScanComponent from '@/components/ScanComponent.vue';
 
@@ -88,7 +88,7 @@ export default {
     description: '',
     updateLastSeen: true,
     // See CreateComponent.vue for explanation of nonce usage
-    nonce: Math.floor(Math.random()*10000).toString(),
+    nonce: generateNonceStr(),
   }),
 
   computed: {

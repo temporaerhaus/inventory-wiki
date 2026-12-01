@@ -37,7 +37,7 @@ import { markRaw } from 'vue';
 
 import pdfMake from '@/utils/pdf.js';
 import { contentsDocument } from '@/utils/contents.js';
-import { fetchInventoryItem, remotePrintChecklist } from '@/utils/api.js';
+import { fetchInventoryItem, generateNonceStr, remotePrintChecklist } from '@/utils/api.js';
 
 const DEFAULT_HEADING = 'Ausgewählte Gegenstände';
 
@@ -51,7 +51,7 @@ export default {
 
   data: () => ({
     DEFAULT_HEADING,
-    uid: `invwiki-checklist-${Math.round(Math.random() * 10000)}`,
+    uid: `invwiki-checklist-${generateNonceStr()}`,
     heading: '',
     loading: false,
     printing: false,

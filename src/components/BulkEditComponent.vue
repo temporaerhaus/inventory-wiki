@@ -32,7 +32,7 @@
 </template>
 
 <script>
-import { progressText, settleWithProgress, writeItem } from '@/utils/api.js';
+import { generateNonceStr, progressText, settleWithProgress, writeItem } from '@/utils/api.js';
 
 const FIELDS = [
   { key: 'description', label: 'Kurzbeschreibung', icon: 'clipboard-text-outline', type: 'textarea' },
@@ -52,7 +52,7 @@ export default {
   },
 
   data: () => ({
-    uid: `invwiki-bulk-${Math.round(Math.random() * 10000)}`,
+    uid: `invwiki-bulk-${generateNonceStr()}`,
     fields: FIELDS,
     loading: false,
     // how far saving is, below the loading indicator
