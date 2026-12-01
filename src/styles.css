@@ -22,6 +22,8 @@
   --variable: #39a33c;
   --highlight: #ff0;
   --select-arrow: url("data:image/svg+xml;charset=utf-8,%3C?xml version='1.0' encoding='utf-8'?%3E %3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' height='62.5' width='116.9' fill='%23161f27'%3E %3Cpath d='M115.3,1.6 C113.7,0 111.1,0 109.5,1.6 L58.5,52.7 L7.4,1.6 C5.8,0 3.2,0 1.6,1.6 C0,3.2 0,5.8 1.6,7.4 L55.5,61.3 C56.3,62.1 57.3,62.5 58.4,62.5 C59.4,62.5 60.5,62.1 61.3,61.3 L115.2,7.4 C116.9,5.8 116.9,3.2 115.3,1.6Z'/%3E %3C/svg%3E");
+  --active-green: #4AAE9B;
+  --error-red: #b00020;
 
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
   line-height: 1.4;
@@ -96,7 +98,7 @@
 }
 
 .invwiki-autocomplete-result.is-active {
-  background-color: #4AAE9B;
+  background-color: var(--active-green);
   color: white;
 }
 
@@ -223,7 +225,7 @@
 }
 
 .invwiki .invwiki-markdown-tabs button.is-active {
-  background-color: #4AAE9B;
+  background-color: var(--active-green);
   background-image: none;
   color: white;
 }
@@ -826,7 +828,7 @@ button.invwiki-container.expanded {
 }
 
 .invwiki-suggestions .invwiki-suggestion.is-active {
-  background-color: #4AAE9B;
+  background-color: var(--active-green);
   background-image: none;
   color: white;
 }
@@ -1134,7 +1136,7 @@ button.invwiki-container.expanded {
 }
 
 .invwiki .invwiki-delete svg {
-  fill: #b00020;
+  fill: var(--error-red);
 }
 
 #inventory-wiki {
@@ -1449,7 +1451,7 @@ button.invwiki-container.expanded {
 }
 
 .invwiki .invwiki-search-results > a.is-active {
-  background-color: #4AAE9B;
+  background-color: var(--active-green);
   color: white;
 }
 
@@ -1649,8 +1651,8 @@ button.invwiki-container.expanded {
 
 .invwiki .invwiki-scan-mode button.is-active {
   color: white;
-  background: #4AAE9B;
-  border-color: #4AAE9B;
+  background: var(--active-green);
+  border-color: var(--active-green);
 }
 
 .invwiki .invwiki-scan-mode button.is-active svg {
@@ -1777,7 +1779,7 @@ svg.accordion-arrow {
   margin: 0 0 .25em;
   padding: .3em .6em;
   color: var(--text-muted);
-  border-left: 4px solid #4AAE9B;
+  border-left: 4px solid var(--active-green);
   border-radius: 4px;
   font-size: .9em;
 }
@@ -1788,7 +1790,7 @@ svg.accordion-arrow {
 
 .invwiki ul.invwiki-scan-log li svg {
   flex-shrink: 0;
-  fill: #4AAE9B;
+  fill: var(--active-green);
 }
 
 /* the newest one stands out, and lights up when it comes */
@@ -1800,11 +1802,11 @@ svg.accordion-arrow {
 }
 
 .invwiki ul.invwiki-scan-log li.is-error {
-  border-left-color: #b00020;
+  border-left-color: var(--error-red);
 }
 
 .invwiki ul.invwiki-scan-log li.is-error svg {
-  fill: #b00020;
+  fill: var(--error-red);
 }
 
 .invwiki ul.invwiki-scan-log li.is-latest.is-error {
@@ -1858,11 +1860,11 @@ svg.accordion-arrow {
 }
 
 .invwiki .invwiki-scan-video.is-ok {
-  border-color: #4AAE9B;
+  border-color: var(--active-green);
 }
 
 .invwiki .invwiki-scan-video.is-error {
-  border-color: #b00020;
+  border-color: var(--error-red);
 }
 
 .invwiki .invwiki-scan-video video {
@@ -1909,7 +1911,7 @@ svg.accordion-arrow {
 }
 
 .invwiki .invwiki-activity-periods button.is-active {
-  background-color: #4AAE9B;
+  background-color: var(--active-green);
   background-image: none;
   color: white;
 }
@@ -1963,7 +1965,7 @@ svg.accordion-arrow {
   left: 0;
   bottom: 0;
   height: 3px;
-  background-color: #4AAE9B;
+  background-color: var(--active-green);
 }
 
 .invwiki-leaderboard-me {
@@ -1972,7 +1974,7 @@ svg.accordion-arrow {
   border-radius: 1em;
   font-size: .8em;
   font-weight: normal;
-  background-color: #4AAE9B;
+  background-color: var(--active-green);
   color: white;
 }
 
