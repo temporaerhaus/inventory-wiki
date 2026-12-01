@@ -250,18 +250,11 @@
             </span>
           </div>
           
-          <label :for="`invwiki-form-category-${nonce}`">
+          <label>
             <mdi-icon icon="tag-outline" left title="Schlagwort" />
             Schlagwort
           </label>
-          <div class="invwiki-autocomplete-field">
-            <input :id="`invwiki-form-category-${nonce}`" type="text" v-model="category" @focus="$refs.c?.close?.()" autocomplete="off" />
-            <span class="invwiki-autocomplete-action" v-if="category">
-              <button type="button" class="invwiki-field-clear" title="Schlagwort leeren" aria-label="Schlagwort leeren" @click="category = ''">
-                <mdi-icon icon="close" title="Schlagwort leeren" />
-              </button>
-            </span>
-          </div>          
+          <tag-list-component editable v-model="category"/>
         </div>
       </div>
     </div>
@@ -295,6 +288,7 @@ import { buildIndex, suggest } from '@/utils/suggest.js';
 import { itemText, loadEnrichment } from '@/utils/enrichment.js';
 
 import { SEP, PREFIX, TRASH, nextNumber, takenSuffixes, writeItem, trashItem, fetchInventory, fetchItemContent, queryItems, generateNonceStr } from '@/utils/api.js';
+import TagListComponent from './TagListComponent.vue';
 
 const ID_REGEX = new RegExp(`^([SVL])-([A-Z]{2})([0-9]{6})-?([A-Z])?$`);
 // names of power supplies, which get the suffix N, all other accessories get Z
@@ -314,7 +308,8 @@ export default {
     SearchAutocomplete,
     ScanComponent,
     MarkdownEditor,
-    LabelDescriptionInput
+    LabelDescriptionInput,
+    TagListComponent
   },
 
   data: () => ({

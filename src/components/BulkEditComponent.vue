@@ -5,15 +5,17 @@
       <blockquote>
         Nur angehakte Felder werden geändert, alle anderen behalten bei jedem Gegenstand ihren bisherigen Wert.
         Ein angehaktes, leeres Feld wird bei allen Gegenständen geleert.
+        Ausnahme: Für jedes Schlagwort kann einzeln ausgewählt werden, ob es bei allen Gegenständen hinzugefügt oder entfernt werden soll.
       </blockquote>
 
       <template v-for="field in fields" :key="field.key">
         <label :for="`${uid}-${field.key}-apply`" class="invwiki-bulk-apply">
-          <input type="checkbox" :id="`${uid}-${field.key}-apply`" v-model="apply[field.key]" />
+          <input v-if="field.key !== 'category'" type="checkbox" :id="`${uid}-${field.key}-apply`" v-model="apply[field.key]" />
           <mdi-icon :icon="field.icon" left :title="field.label" />
           {{ field.label }}
         </label>
-        <textarea v-if="field.type === 'textarea'" v-model="values[field.key]" @input="apply[field.key] = true" autocomplete="off"></textarea>
+        <tag-bulk-edit-component v-if="field.key === 'category'" v-model="values[field.key]" @update:modelValue="(value) => apply[field.key] = value.add.length + value.remove.length > 0"/>
+        <textarea v-else-if="field.type === 'textarea'" v-model="values[field.key]" @input="apply[field.key] = true" autocomplete="off"></textarea>
         <label v-else-if="field.type === 'checkbox'" :for="`${uid}-${field.key}`" class="invwiki-bulk-value">
           <input type="checkbox" :id="`${uid}-${field.key}`" v-model="values[field.key]" @change="apply[field.key] = true" />
           {{ field.hint }}
@@ -33,22 +35,27 @@
 
 <script>
 import { generateNonceStr, progressText, settleWithProgress, writeItem } from '@/utils/api.js';
+import TagBulkEditComponent from './TagBulkEditComponent.vue';
 
 const FIELDS = [
-  { key: 'description', label: 'Kurzbeschreibung', icon: 'clipboard-text-outline', type: 'textarea' },
-  { key: 'category', label: 'Schlagwort', icon: 'tag-outline', type: 'text' },
-  { key: 'origin', label: 'Ursprung', icon: 'basket-unfill', type: 'text' },
-  { key: 'owner', label: 'Eigentümer*in', icon: 'account-question-outline', type: 'text' },
-  { key: 'date', label: 'Anschaffungsdatum', icon: 'calendar', type: 'date' },
-  { key: 'invoice', label: 'Rechnung', icon: 'file-document-outline', type: 'text' },
-  { key: 'small', label: 'Kleines Label', icon: 'image-size-select-small', type: 'checkbox', hint: 'Kleines Label verwenden' },
-  { key: 'container', label: 'Behälter', icon: 'package-variant', type: 'checkbox', hint: 'Kann andere Gegenstände beherbergen' },
+  { key: 'description', label: 'Kurzbeschreibung', icon: 'clipboard-text-outline', type: 'textarea', initialValue: '' },
+  { key: 'category', label: 'Schlagwort', icon: 'tag-outline', initialValue: {add: [], remove: []} },
+  { key: 'origin', label: 'Ursprung', icon: 'basket-unfill', type: 'text', initialValue: '' },
+  { key: 'owner', label: 'Eigentümer*in', icon: 'account-question-outline', type: 'text', initialValue: '' },
+  { key: 'date', label: 'Anschaffungsdatum', icon: 'calendar', type: 'date', initialValue: '' },
+  { key: 'invoice', label: 'Rechnung', icon: 'file-document-outline', type: 'text', initialValue: '' },
+  { key: 'small', label: 'Kleines Label', icon: 'image-size-select-small', type: 'checkbox', initialValue: false, hint: 'Kleines Label verwenden' },
+  { key: 'container', label: 'Behälter', icon: 'package-variant', type: 'checkbox', initialValue: false, hint: 'Kann andere Gegenstände beherbergen' },
 ];
 
 export default {
   props: {
     // paths of the selected item pages
     selected: Array
+  },
+
+  components: {
+    TagBulkEditComponent,
   },
 
   data: () => ({
@@ -70,7 +77,7 @@ export default {
   methods: {
     open() {
       this.apply = {};
-      this.values = Object.fromEntries(this.fields.map(e => [e.key, e.type === 'checkbox' ? false : '']));
+      this.values = Object.fromEntries(this.fields.map(e => [e.key, e.initialValue]));
       this.$refs.dialog.show();
     },
 
@@ -80,13 +87,29 @@ export default {
       }
 
       // writeItem keeps every field that is not part of the entry
-      const entry = Object.fromEntries(this.changedKeys.map(key => [key, this.values[key]]));
+      const entryKeys = this.changedKeys.filter((key) => key !== "category")
+      const entry = Object.fromEntries(entryKeys.map(key => [key, this.values[key]]));
       const summary = `bulk edit (${this.changedKeys.join(', ')})`;
+      // Bulk-editing tags (the "category" field) works different than the other fields, because individual list entries are added or removed
+      const replacer = this.changedKeys.includes("category") ? (yaml) => {
+        const oldTags = (yaml?.category ?? "")
+          .trim()
+          .split(/,\x20?/)
+          .filter(Boolean);
+        const tagsToAdd = this.values.category.add;
+        const tagsToRemove = this.values.category.remove;
+        const addedTags = tagsToAdd.filter((tag) => !oldTags.includes(tag));
+        const editedTags = [...oldTags, ...addedTags]
+          .filter((tag) => !tagsToRemove.includes(tag));
+          
+        yaml.category = editedTags.join(", ");
+        return yaml;
+      } : undefined;
 
       this.loading = true;
       try {
         const results = await settleWithProgress(
-          this.selected.map(path => () => writeItem(path, entry, { summary })),
+          this.selected.map(path => () => writeItem(path, entry, { summary, replacer })),
           (...counts) => this.progress = progressText(...counts)
         );
         const failed = results

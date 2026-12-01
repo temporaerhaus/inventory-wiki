@@ -74,6 +74,7 @@
                 <mdi-icon :icon="item.container ? 'package-variant' : 'toy-brick-outline'" :title="item.container ? 'Behälter' : 'Gegenstand'" left />
                 <a :href="`/${PREFIX}/${item.id}`">{{ item.id }}</a>
               </template>
+              <tag-list-component v-else-if="column.key === 'category' && item.category.length > 0" v-model="item.category"/>
               <span v-else-if="column.key === 'place' && item.temporary" :title="item.nominal ? `Regulärer Aufenthaltsort: ${item.nominal}` : 'Kein regulärer Aufenthaltsort'" :class="{ 'invwiki-table-elsewhere': elsewhere(item) }">
                 <mdi-icon icon="map-clock-outline" left :title="elsewhere(item) ? 'Aktueller Aufenthaltsort, nicht am regulären Aufenthaltsort' : 'Aktueller Aufenthaltsort'" />{{ item.temporary }}
               </span>
@@ -103,6 +104,7 @@
 
 <script>
 import { PREFIX, ITEM_SAVED_EVENT, isPluginMissing, queryItems } from '@/utils/api.js';
+import TagListComponent from './TagListComponent.vue';
 
 // the keys are the plugin's column names, see Index::COLUMNS; a column that
 // combines several of them names the one it filters and sorts by as "field"
@@ -225,6 +227,10 @@ export default {
   props: {
     // the selection of the index page, "check:<page id>" => checked
     selection: Object
+  },
+    
+  components: {
+    TagListComponent
   },
 
   emits: ['toggle'],

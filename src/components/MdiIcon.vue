@@ -14,6 +14,10 @@ import {
   mdiCalendar,
   mdiEyeOutline,
   mdiTagOutline,
+  mdiTagHidden,
+  mdiTagPlusOutline,
+  mdiTagMinusOutline,
+  mdiEqual,
   mdiQrcodePlus,
   mdiQrcodeScan,
   mdiSyncCircle,
@@ -96,6 +100,10 @@ export default {
       mdiCalendar,
       mdiEyeOutline,
       mdiTagOutline,
+      mdiTagHidden,
+      mdiTagPlusOutline,
+      mdiTagMinusOutline,
+      mdiEqual,
       mdiQrcodePlus,
       mdiQrcodeScan,
       mdiSyncCircle,
@@ -169,6 +177,7 @@ export default {
     styles() {
       const o = {
         'margin-bottom': '-.2em',
+        'fill': 'currentColor',
         'stroke': this.color
       };
 

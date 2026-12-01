@@ -934,7 +934,7 @@ button.invwiki-container.expanded {
 }
 
 /* a dropdown of checkboxes, its button looks like the other fields */
-.invwiki-table-columns {
+.invwiki-table-columns, .invwiki-tags-bulk-edit {
   position: relative;
 }
 
@@ -942,7 +942,7 @@ button.invwiki-container.expanded {
   white-space: nowrap;
 }
 
-.invwiki .invwiki-table-columns-menu {
+.invwiki .invwiki-table-columns-menu, .invwiki .invwiki-tags-bulk-menu {
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
@@ -1882,6 +1882,103 @@ svg.accordion-arrow {
   .invwiki ul.invwiki-scan-log button svg {
     margin-right: 0 !important;
   }
+}
+
+.invwiki span.tag {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  border-radius: 999px;
+  padding-block: 0.25em;
+  padding-inline: 0.5em;
+  white-space: nowrap;
+  align-items: center;
+}
+
+.invwiki span.tag:has(input:not(:checked)) {
+  background-color: var(--background-body);
+}
+
+.invwiki .invwiki-tag-list label, .invwiki .invwiki-tags-bulk-edit label {
+  margin: 0;
+  font-weight: unset;
+}
+
+.invwiki .invwiki-tag-list, .invwiki .invwiki-tags-bulk-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  align-items: center;
+}
+
+.invwiki .invwiki-tags-bulk-menu {
+  padding: 0.5em;
+}
+
+.invwiki button.invwiki-tags-bulk-button {
+  display: flex;
+  width: calc(100% - 1.5em);
+  justify-content: space-between;
+  align-items: center;
+}
+
+.invwiki button.invwiki-tags-bulk-button>svg {
+  margin-bottom: 0 !important;
+}
+
+.invwiki button.invwiki-tags-bulk-button span.tag {
+  display: inline;
+}
+
+.invwiki .invwiki-tags-bulk-menu span.tag {
+  padding: 0;
+  overflow: clip;
+}
+
+.invwiki .invwiki-tags-bulk-menu label.invwiki-tags-bulk-unset {
+  padding: 0.4em;
+}
+
+.invwiki .invwiki-tags-bulk-menu label.invwiki-tags-bulk-unset.resettable {
+  background-image: linear-gradient(to bottom,#ffffff 0%,#f4f4f4 30%,#eeeeee 99%);
+}
+
+.invwiki .invwiki-tags-bulk-menu label.invwiki-tags-bulk-unset.resettable:hover {
+  background-color: var(--button-hover);
+  background-image: none;
+}
+
+.invwiki .invwiki-tags-bulk-menu label.invwiki-tags-bulk-unset:not(.resettable) svg {
+  opacity: 0.4;
+}
+
+.invwiki .invwiki-tags-bulk-menu label:not(.invwiki-tags-bulk-unset) {
+  padding: 0.4em;
+  background-image: linear-gradient(to bottom,#ffffff 0%,#f4f4f4 30%,#eeeeee 99%);
+  border-left: 1px solid var(--border);
+}
+
+.invwiki .invwiki-tags-bulk-menu label:not(.invwiki-tags-bulk-unset, .invwiki-selected-remove, .invwiki-selected-add):hover {
+  background-color: var(--button-hover);
+  background-image: none;
+}
+
+.invwiki .invwiki-tags-bulk-menu label.invwiki-selected-remove,
+.invwiki .invwiki-tags-bulk-button span.invwiki-selected-remove {
+  background-color: var(--error-red);
+  background-image: none;
+  color: white;
+}
+
+.invwiki .invwiki-tags-bulk-menu label.invwiki-selected-add,
+.invwiki .invwiki-tags-bulk-button span.invwiki-selected-add {
+  background-color: var(--active-green);
+  background-image: none;
+  color: white;
+}
+
+.invwiki .invwiki-tags-bulk-menu input[type="radio"] {
+  display: none;
 }
 
 /* how far a longer task is, below the loading indicator, see XDialog.vue */

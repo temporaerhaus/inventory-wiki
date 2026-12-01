@@ -301,6 +301,15 @@ const ownText = (li) => {
   return copy.textContent.trim();
 };
 
+// The tags ("Schlagwörter") of the tags page, in its order.
+export async function fetchTags() {
+  const html = await rpc('core.getPageHTML', { page: `${PREFIX}:tags` });
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  return [...doc.querySelectorAll('li')]
+    .map(e => (ownText(e)?.trim()))
+    .filter(Boolean);
+}
+
 // The places ("Orte") of the locations page, in its order, each with the place
 // it belongs to: a list nested in an entry there lists the places within it.
 async function fetchPlaces() {
