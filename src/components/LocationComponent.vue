@@ -84,7 +84,12 @@ export default {
     progress: '',
     locations: [],
     location: null,
-    keys: ['value', 'title', 'description', 'path'],
+    keys: [
+      {name: 'value', weight: 2}, 
+      {name: 'title', weight: 2}, 
+      {name: 'description', weight: 1}, 
+      {name: 'path', weight: 1}
+    ],
     description: '',
     updateLastSeen: true,
     // See CreateComponent.vue for explanation of nonce usage
