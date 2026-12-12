@@ -312,7 +312,7 @@ export async function fetchTags() {
 
 // The places ("Orte") of the locations page, in its order, each with the place
 // it belongs to: a list nested in an entry there lists the places within it.
-async function fetchPlaces() {
+export async function fetchPlaces() {
   const html = await rpc('core.getPageHTML', { page: `${PREFIX}:locations` });
   const doc = new DOMParser().parseFromString(html, 'text/html');
   return [...doc.querySelectorAll('li')]

@@ -30,6 +30,9 @@
     <teleport v-if="tableTarget" :to="tableTarget">
       <table-component :selection="selection" @toggle="toggleItems" />
     </teleport>
+    <teleport v-if="placeTarget" :to="placeTarget">
+      <place-component :slug="placePage"/>
+    </teleport>
     <teleport v-if="activityTarget" :to="activityTarget">
       <activity-component />
     </teleport>
@@ -51,6 +54,7 @@ import CreateComponent from '@/components/CreateComponent.vue';
 import SelectionMenuComponent from '@/components/SelectionMenuComponent.vue';
 import TableComponent from '@/components/TableComponent.vue';
 import ActivityComponent from '@/components/ActivityComponent.vue';
+import PlaceComponent from './components/PlaceComponent.vue';
 
 // ↑ ↑ ↓ ↓ ← → ← → B A, which leads from the overview to the leaderboard
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
@@ -81,6 +85,7 @@ export default {
     ActivityComponent,
     CreateComponent,
     ScanComponent,
+    PlaceComponent,
     PrintQueueComponent,
     SearchComponent
   },
@@ -92,6 +97,8 @@ export default {
     indexCount: 0,
     // where the table goes in the page content, only on the index page
     tableTarget: null,
+    // where a place view goes, only on if a place is queried
+    placeTarget: null,
     // where the leaderboard goes, only on its page
     activityTarget: null,
     // the last keys pressed on the overview, as many as the Konami code has
@@ -107,6 +114,7 @@ export default {
       return;
     }
 
+    // Handle yaml body of items
     for (const e of document.querySelectorAll('#dokuwiki__content .code.yaml')) {
       try {
         const data = codeYaml(e);
@@ -149,6 +157,19 @@ export default {
         console.log(e);
         // ignore
       }
+    }
+
+    if (this.placePage) {
+      const content = document.querySelector('#dokuwiki__content');
+      const target = document.createElement('div');
+      target.id = 'invwiki-place';
+      const heading = content?.querySelector('h1');
+      if (heading) {
+        heading.after(target);
+      } else {
+        content?.prepend(target);
+      }
+      this.placeTarget = target;
     }
 
     // the leaderboard below the heading of its page, above what the page says
@@ -422,15 +443,24 @@ export default {
       return this.selected.map(e => e.split('/').pop().toUpperCase());
     },
 
+    indexLocation() {
+      return location.pathname === '/inventar' || location.pathname === '/inventar/';
+    },
+
     // the overview, whose items can be selected
     indexPage() {
-      return (location.pathname === '/inventar' || location.pathname === '/inventar/') && this.showing;
+      return this.indexLocation && this.showing && !this.placePage;
     },
 
     // the leaderboard of who worked on the inventory
     activityPage() {
       return location.pathname.replace(/\/$/, '') === '/inventar/rangliste' && this.showing;
-    }
+    },
+
+    // place slug if viewing a place, which does not have a distinct wiki page, else falsy
+    placePage() {
+      return this.indexLocation && new URLSearchParams(location.search).get("viewPlace");
+    },
   }
 }
 </script>

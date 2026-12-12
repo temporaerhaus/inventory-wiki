@@ -12,7 +12,7 @@
     <!-- what to do with a scanned item -->
     <div class="invwiki-scan-result" v-if="scanned && !direct">
       <p>
-        <mdi-icon icon="toy-brick-outline" left />
+        <mdi-icon :icon="scanned.isPlace ? 'map-marker-outline' : 'toy-brick-outline'" left />
         <b>{{ scanned.id }}</b><template v-if="scanned.title">: {{ scanned.title }}</template>
         <small v-if="scanned.loading">Lade …</small>
         <small v-else-if="scanned.missing">Es gibt keinen Gegenstand mit dieser Nummer.</small>
@@ -20,7 +20,7 @@
 
       <div class="invwiki-scan-actions">
         <!-- on the overview, to pick items for the selection menu by scanning them -->
-        <button v-if="selectable" @click="selectScanned()" :disabled="busy || scanned.loading || scanned.missing">
+        <button v-if="selectable && !scanned.isPlace" @click="selectScanned()" :disabled="busy || scanned.loading || scanned.missing">
           <mdi-icon :icon="scannedSelected ? 'checkbox-blank-outline' : 'checkbox-marked-outline'" left />
           {{ scannedSelected ? 'Auswahl aufheben' : 'Auswählen' }}
         </button>
@@ -28,7 +28,7 @@
           <mdi-icon icon="open-in-new" left />
           {{ scanned.missing ? 'Gegenstand anlegen' : 'Öffnen' }}
         </button>
-        <button @click="printScanned()" :disabled="busy || scanned.loading || scanned.missing">
+        <button v-if="!scanned.isPlace" @click="printScanned()" :disabled="busy || scanned.loading || scanned.missing">
           <mdi-icon icon="cloud-print-outline" left />
           Aufkleber drucken
         </button>
@@ -114,13 +114,15 @@ import QrScanner from 'qr-scanner';
 
 import {
   PREFIX, LOCATION_CURRENT, LOCATION_REGULAR,
-  fetchInventoryItem, locationLoop, remotePrint, removeFromPrintQueue, setLocation, writeItem
+  fetchInventoryItem, fetchPlaces, locationLoop, remotePrint, removeFromPrintQueue, setLocation, writeItem
 } from '@/utils/api.js';
 
 const ID_REGEX = /^[SVL]-[A-Z]{2}[0-9]{6}(-[A-Z])?$/;
 // the label just handled is still in front of the camera for a moment
 const RESCAN_PAUSE = 4000;
 const MODE_STORAGE_KEY = 'invwiki-scan-into-mode';
+
+const places = await fetchPlaces();
 
 export default {
   props: {
@@ -327,7 +329,9 @@ export default {
       }
       this.$refs.scan.value = '';
 
-      if (!ID_REGEX.test(upper)) {
+      const place = places.find(({ value }) => value.toUpperCase() === upper);
+
+      if (!ID_REGEX.test(upper) && !place) {
         location.href = `/start?do=search&q=${encodeURIComponent(decodedText)}`;
         return;
       }
@@ -337,12 +341,17 @@ export default {
         navigator.vibrate?.(40);
       }
 
-      this.scanned = { id: upper, title: '', loading: true, missing: false };
+      if (place) {
+        this.scanned = { id: place.value, title: `Raum`, loading: false, missing: false, isPlace: true };
+        return;
+      }
+
+      this.scanned = { id: upper, title: '', loading: true, missing: false, isPlace: false };
       try {
         const item = await fetchInventoryItem(upper);
-        this.scanned = { id: upper, title: item?.title || '', loading: false, missing: !item };
+        this.scanned = { id: upper, title: item?.title || '', loading: false, missing: !item, isPlace: false };
       } catch {
-        this.scanned = { id: upper, title: '', loading: false, missing: false };
+        this.scanned = { id: upper, title: '', loading: false, missing: false, isPlace: false };
       }
 
       if (this.direct) {
@@ -386,7 +395,12 @@ export default {
     },
 
     openScanned() {
-      location.pathname = `/${PREFIX}/${this.scanned.id}`;
+      if (this.scanned.isPlace) {
+        location.pathname = `/${PREFIX}/`;
+        location.search = `?viewPlace=${this.scanned.id}`;
+      } else {
+        location.pathname = `/${PREFIX}/${this.scanned.id}`;
+      }
     },
 
     async printScanned() {

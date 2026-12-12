@@ -4,7 +4,7 @@
       <button v-if="item.container" :title="`Beinhaltete Gegenstände ${item.expanded ? 'einklappen' : 'aufklappen'}`" :class="{ 'invwiki-container': item.container || false, 'expanded': item.expanded || false, 'loading': loading }" @click="emit('expand', { id, item })" :disabled="loading"></button>
 
       <input type="checkbox" v-model="model[id]">
-      <a :href="id">
+      <a :href="`/${PREFIX}/${id}`">
         <b>{{ id }}:</b>
         {{ item.title }}
       </a>
@@ -15,6 +15,7 @@
 </template>
 
 <script setup>
+  import { PREFIX } from '@/utils/api';
   const props = defineProps({
     loading: Boolean,
     containedItems: {
