@@ -122,8 +122,6 @@ const ID_REGEX = /^[SVL]-[A-Z]{2}[0-9]{6}(-[A-Z])?$/;
 const RESCAN_PAUSE = 4000;
 const MODE_STORAGE_KEY = 'invwiki-scan-into-mode';
 
-const places = await fetchPlaces();
-
 export default {
   props: {
     // hand the scanned inventory number to the parent ("scan" event) instead
@@ -183,6 +181,7 @@ export default {
     changedContainer: false,
     // whether the action that is running puts an item into the container
     putting: false,
+    places: [],
   }),
 
   computed: {
@@ -215,7 +214,8 @@ export default {
     }
   },
 
-  mounted() {
+  async mounted() {
+    this.places = await fetchPlaces();
     try {
       const mode = Number(localStorage.getItem(MODE_STORAGE_KEY));
       if (mode === LOCATION_REGULAR) {
@@ -329,7 +329,7 @@ export default {
       }
       this.$refs.scan.value = '';
 
-      const place = places.find(({ value }) => value.toUpperCase() === upper);
+      const place = this.places.find(({ value }) => value.toUpperCase() === upper);
 
       if (!ID_REGEX.test(upper) && !place) {
         location.href = `/start?do=search&q=${encodeURIComponent(decodedText)}`;
